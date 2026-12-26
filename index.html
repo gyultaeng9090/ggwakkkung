@@ -266,7 +266,19 @@ html:not(.edmode) #pbNew,html:not(.edmode) #pbEdit,html:not(.edmode) #pbDel,html
 .rl{position:absolute;left:8px;top:8px;height:20px;padding:2px 8px 0;border-radius:10px;background:var(--p);color:#fff;font-size:10.5px;line-height:1;z-index:3}
 /* 프로필 */
 .prof{gap:16px}.prof .ph{width:230px;flex:none;display:flex;flex-direction:column;gap:8px}
-.prof .ph img{width:100%;border-radius:10px;border:1px solid var(--m)}
+.prof .ph img{width:100%;border-radius:10px;border:1px solid var(--m);display:block}
+.phw{position:relative}
+.pfull{width:270px;flex:none;position:relative;border-radius:10px;border:1px solid var(--m);background:linear-gradient(180deg,rgba(255,255,255,.7),var(--l));overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pfull img{width:100%;height:100%;object-fit:contain;display:block}.pfull img[src=""],.pfull img:not([src]){display:none}
+.pfe{font-size:11.5px;color:var(--m2,#a99bb8);letter-spacing:.04em;line-height:1;padding-top:1px}.pfull.has .pfe{display:none}
+.imch,.imch2,.imdel{height:26px;padding:2px 11px 0;border-radius:13px;background:rgba(60,48,72,.72);color:#fff;font-size:11px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.imch{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3}
+.imbt{position:absolute;left:0;right:0;bottom:8px;display:flex;gap:5px;justify-content:center;z-index:3}
+.pfull:not(.has) .imdel{display:none}
+html:not(.edmode) .imch,html:not(.edmode) .imbt{display:none!important}
+.desk .ic{position:relative}html.edmode .desk .ic{cursor:pointer;outline:2px dashed rgba(255,255,255,.85);outline-offset:2px}
+html.edmode .desk .ic::after{content:'';position:absolute;right:2px;bottom:2px;width:16px;height:16px;border-radius:50%;background:rgba(60,48,72,.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 12.6V13h.4l6-6-.4-.4-6 6zM11.6 5.4l1 1 .7-.7-1-1z' fill='none' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+html.edmode .pfull:not(.has){border-style:dashed}html:not(.edmode) .pfull:not(.has){display:none}
 .kv{display:grid;grid-template-columns:70px 1fr;gap:6px 10px;font-size:12px}.kv dt{color:var(--s)}.kv dd b{color:var(--p)}
 .tagrow{display:flex;flex-wrap:wrap;gap:5px}.tagrow span{height:22px;padding:0 9px;border-radius:11px;background:var(--l);color:var(--d);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .qa{display:flex;flex-direction:column;gap:8px;padding-right:6px}
@@ -381,6 +393,8 @@ html:not(.edmode) #pbNew,html:not(.edmode) #pbEdit,html:not(.edmode) #pbDel,html
  .page.on{flex-direction:column}
  .home .mini{height:260px}.homeL{width:100%}.cpbig{flex:none;height:360px}.cpst{justify-content:safe center}
  .prof .ph{width:100%}
+ .pfull{width:100%;height:72vh;max-height:620px}
+ .lf .pf .imch{height:20px;padding:1.5px 7px 0;font-size:9.5px;bottom:5px}
  .house .hbox{height:340px;flex:none}.side{width:100%}
  .grid3{grid-template-columns:repeat(2,1fr)}
  .gform{flex-wrap:wrap}.gform input{width:100%}
@@ -438,10 +452,10 @@ html.revealing .desk{animation:enRevD .7s .62s cubic-bezier(.2,.8,.2,1) both}
 <div id="enter" role="button" aria-label="꽉꿍의 미니홈피 들어가기" tabindex="0"><div class="en-w" id="enB"><div class="en-bub"><img src="img/bear.png" alt=""></div></div><div class="en-w" id="enD"><div class="en-bub"><img src="img/duck.png" alt=""></div></div><div class="en-ring"></div><div class="en-ring r2"></div><img id="enLogo" src="img/logo_sh.png" alt="꽉꿍"><div class="en-cap"><div class="en-name">JIHO &amp; GAEUL</div><div class="en-go">들어가기</div></div></div>
 
 <div class="desk">
- <div class="di"><div class="ic"><img src="img/pair.png" alt=""></div><span>꽉꿍.jpg</span></div>
- <button class="di" data-go="j"><div class="ic"><img src="img/bear.png" alt=""></div><span>지호 홈피</span></button>
- <button class="di" data-go="g"><div class="ic"><img src="img/duck.png" alt=""></div><span>가을 홈피</span></button>
- <div class="di"><div class="ic"><img src="img/seal.png" alt=""></div><span>솔빛대</span></div>
+ <div class="di"><div class="ic" data-dk="0"><img src="img/pair.png" data-def="img/pair.png" alt=""></div><span>꽉꿍.jpg</span></div>
+ <button class="di" data-go="j"><div class="ic" data-dk="1"><img src="img/bear.png" data-def="img/bear.png" alt=""></div><span>지호 홈피</span></button>
+ <button class="di" data-go="g"><div class="ic" data-dk="2"><img src="img/duck.png" data-def="img/duck.png" alt=""></div><span>가을 홈피</span></button>
+ <div class="di"><div class="ic" data-dk="3"><img src="img/seal.png" data-def="img/seal.png" alt=""></div><span>솔빛대</span></div>
 </div>
 <div class="win">
  <div class="tbar"><span class="dots"><i style="background:#f2a7a7"></i><i style="background:#f6d58e"></i><i style="background:#a9d9a0"></i></span>
@@ -454,7 +468,7 @@ html.revealing .desk{animation:enRevD .7s .62s cubic-bezier(.2,.8,.2,1) both}
  <div class="view"><div class="hp">
   <div class="pn lf">
    <div class="cnt"><span>TODAY <b id="today">0</b></span><span>|</span><span>TOTAL <b id="total">0</b></span></div>
-   <div class="pf"><img id="pfImg" src="" alt=""><div class="pfd" id="pfDeco"></div></div>
+   <div class="pf"><img id="pfImg" src="" alt=""><div class="pfd" id="pfDeco"></div><button class="imch" data-ic="f" data-noedit>사진 바꾸기</button></div>
    <div class="mood"><div class="bd c">TODAY IS</div><span id="mood"></span></div>
    <div class="intro" id="intro"></div>
    <div class="nm" id="nm"></div>
@@ -468,13 +482,14 @@ html.revealing .desk{animation:enRevD .7s .62s cubic-bezier(.2,.8,.2,1) both}
     <div style="flex:1.7"><h3 class="sec">MINI ROOM · 우리집</h3><div class="mini" id="mini"><span class="rl c" id="dday"></span></div></div>
    </div>
    <!-- 커플사진 -->
-   <div class="page cpage" data-p="couple"><div class="cph"><h3 class="sec">COUPLE PHOTO · 둘의 대표 사진</h3><button class="cpadd" id="cpAdd">+ 사진 넣기</button><input type="file" id="cpF" accept="image/*" multiple hidden></div><div class="cpbig" id="cpBig"></div><div class="cpst" id="cpSt"></div></div>
+   <div class="page cpage" data-p="couple"><div class="cph"><h3 class="sec">COUPLE PHOTO · 둘의 대표 사진</h3><button class="cpadd" id="cpAdd">+ 사진 넣기</button><input type="file" id="cpF" accept="image/*" multiple hidden><input type="file" id="icF" accept="image/*" hidden></div><div class="cpbig" id="cpBig"></div><div class="cpst" id="cpSt"></div></div>
    <!-- 프로필 -->
    <div class="page prof" data-p="profile">
-    <div class="ph"><img id="pImg" src="" alt=""><div class="tagrow" id="pTags"></div></div>
+    <div class="ph"><div class="phw"><img id="pImg" src="" alt=""><button class="imch" data-ic="f" data-noedit>사진 바꾸기</button></div><div class="tagrow" id="pTags"></div></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:12px;min-width:0">
      <h3 class="sec">PROFILE</h3><dl class="kv scroll" id="pKv" style="flex:1;align-content:start"></dl>
     </div>
+    <div class="pfull" id="pFull"><img id="pFullImg" alt=""><span class="pfe" id="pFullE">전신 이미지</span><div class="imbt" data-noedit><button class="imch2" data-ic="b">전신 넣기</button><button class="imdel" id="pFullDel">빼기</button></div></div>
    </div>
    <!-- 성향문답 -->
    <div class="page" data-p="qa" style="flex-direction:column"><div class="ckbar"><button data-ck="qa">성향문답</button><button data-ck="tmi">TMI</button><button data-ck="habit">버릇</button></div><div class="qa qa3 scroll" id="pQa" style="flex:1"></div></div>
@@ -685,7 +700,7 @@ function go(o,p){OWN=o;PAGE=p;$$('.wform').forEach(f=>f.classList.remove('on'));
  $$('.tk').forEach(b=>b.classList.toggle('on',b.dataset.go===o));
  $$('#tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.p===p||(b.dataset.p==='qa'&&(p==='tmi'||p==='habit'))));$$('.ckbar button').forEach(b=>b.classList.toggle('on',b.dataset.ck===p));
  $$('.page').forEach(x=>x.classList.toggle('on',x.dataset.p===p));
- $('#title').textContent=D.title;$('#btLv').textContent='Lv.'+(ST.studio+1);jbLabel();$('#pfImg').src=D.pf;drawDeco();$('#mood').textContent=D.mood;$('#intro').innerHTML=D.intro;
+ $('#title').textContent=D.title;$('#btLv').textContent='Lv.'+(ST.studio+1);jbLabel();$('#pfImg').src=imFace();deskDraw();drawDeco();$('#mood').textContent=D.mood;$('#intro').innerHTML=D.intro;
  if(window.__dr)drawName();else $('#nm').innerHTML=D.name+`<small>${D.nmSub}</small>`;$('#wave').textContent=D.wave;
  const dd='동거 D+'+(Math.floor((Date.now()-START)/864e5)+1);$('#dday').textContent=dd;$('#dday2').textContent=dd;
  const td=17+ST.visits%13;$('#today').textContent=td;$('#total').textContent=1029+ST.visits;
@@ -696,7 +711,7 @@ function render(p){const D=P[OWN];
  if(p==='work')drawWork();
  if(p==='game')drawGame();
  if(p==='home'){$('#news').innerHTML=D.news.map(([t,s])=>`<li><span class="tg c">${t}</span>${s}</li>`).join('');mini.refresh(visible());}
- if(p==='profile'){$('#pImg').src=D.pf;$('#pTags').innerHTML=D.tags.map(t=>`<span>${t}</span>`).join('');$('#pKv').innerHTML=D.kv.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');}
+ if(p==='profile'){$('#pImg').src=imFace();const fb=imFull();$('#pFull').classList.toggle('has',!!fb);$('#pFullImg').src=fb||'';$('#pTags').innerHTML=D.tags.map(t=>`<span>${t}</span>`).join('');$('#pKv').innerHTML=D.kv.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');}
  if(p==='tmi')drawTmi();
  if(p==='habit')drawHabit();
  if(p==='qa'){const J=P.j.qa,Gq=P.g.qa,ord=[];J.forEach(([q])=>ord.push(q));Gq.forEach(([q],i)=>{if(!ord.includes(q)){const prev=i?Gq[i-1][0]:null;const k=prev?ord.indexOf(prev):-1;ord.splice(k+1,0,q);}});
@@ -738,6 +753,15 @@ function drawCouple(){const C=cpData();if(C.m>=C.imgs.length)C.m=Math.max(0,C.im
  $('#cpSt').style.display=C.imgs.length>1?'':'none';
  pbFill($('#cpBig'));pbFill($('#cpSt'));
  $$('#cpSt .cpt').forEach(b=>b.onclick=e=>{const x=e.target.closest('[data-x]');if(x){if(!confirm('이 사진을 커플사진에서 지울까요?'))return;const i=+x.dataset.x;const [d]=C.imgs.splice(i,1);pbDrop(d);if(C.m>=i&&C.m>0)C.m--;save();return drawCouple();}C.m=+b.dataset.i;save();drawCouple();});}
+function imData(){if(!ST.pimg||typeof ST.pimg!=='object')ST.pimg={};return ST.pimg;}
+function imFace(){const v=imData()[OWN+'f'];return v&&v.src?v.src:P[OWN].pf;}
+function deskDraw(){$$('.desk .ic').forEach(ic=>{const v=imData()['d'+ic.dataset.dk],im=ic.querySelector('img');const u=v&&v.src?v.src:im.dataset.def;if(im.getAttribute('src')!==u)im.src=u;});}
+function imFull(){const v=imData()[OWN+'b'];return v&&v.src?v.src:'';}
+let IMT='f';
+document.addEventListener('click',e=>{const dk=e.target.closest('.desk .ic');if(dk&&document.documentElement.classList.contains('edmode')){e.preventDefault();e.stopPropagation();IMT='d'+dk.dataset.dk;$('#icF').click();return;}
+ const b=e.target.closest('[data-ic]');if(b&&document.documentElement.classList.contains('edmode')){e.preventDefault();e.stopPropagation();IMT=b.dataset.ic;$('#icF').click();return;}
+ if(e.target.closest('#pFullDel')&&document.documentElement.classList.contains('edmode')){e.preventDefault();delete imData()[OWN+'b'];save();go(OWN,PAGE);toast('전신 이미지를 뺐어요');}},true);
+$('#icF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;toast('사진을 올리는 중이에요');try{const u=await pbShrink(f);const dk=IMT[0]==='d',key=dk?IMT:OWN+IMT;const r=await pbStore(u,'p'+key+Date.now().toString(36));imData()[key]=r;save();go(OWN,PAGE);toast(dk?'바탕화면 아이콘을 바꿨어요':IMT==='f'?'얼굴 사진을 바꿨어요':'전신 이미지를 넣었어요');}catch(err){toast('사진을 저장하지 못했어요');}};
 function cpInit(){$('#cpAdd').onclick=()=>$('#cpF').click();$('#cpBig').onclick=()=>{if(!cpData().imgs.length)$('#cpF').click();};
  $('#cpF').onchange=async e=>{const C=cpData();let n=0;for(const f of [...e.target.files].slice(0,20)){if(C.imgs.length>=30){toast('커플사진은 30장까지 넣을 수 있어요');break;}const u=await pbShrink(f);const k='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{C.imgs.push(await pbStore(u,k));n++;}catch(err){toast('사진을 저장하지 못했어요');}}
  e.target.value='';if(n){C.m=C.imgs.length-1;save();drawCouple();toast('커플사진을 넣었어요');}};}
@@ -1307,7 +1331,7 @@ const unlockName=k=>{const [a,b]=k.split(':');return a==='d'?dnm(b):a==='n'?NT[b
 window.__dr=1;drawDeco();cpInit();window.__cp=1;drawCouple();
 /* ===== 글 편집 모드 (비밀번호) ===== */
 const ED={on:false,ov:{},db:null,dbOk:false,busy:{},scanQ:false};
-const ED_EX='button,input,textarea,select,svg,label,a,.tbar,.tool,.bmk,.status,.taskbar,.desk,#toast,.pb,.cpage,.gtabs,.ckbar,.skw,#mini,.jb,.wform,.edbar,.pwm,.cg,.wg,.pot,.gstep,#gSets,#gDeco,.shl,.sht,.hs,.inv,#log,#money,#nm,.cnt,.wrow,.dv,.gleft,.tmil,.no,.rl,.house,.wr .ln,.wr .big,.ch,.qn,h4>i,.gr,.dt span,.own,.stp,[data-noedit]';
+const ED_EX='.pfull,button,input,textarea,select,svg,label,a,.tbar,.tool,.bmk,.status,.taskbar,.desk,#toast,.pb,.cpage,.gtabs,.ckbar,.skw,#mini,.jb,.wform,.edbar,.pwm,.cg,.wg,.pot,.gstep,#gSets,#gDeco,.shl,.sht,.hs,.inv,#log,#money,#nm,.cnt,.wrow,.dv,.gleft,.tmil,.no,.rl,.house,.wr .ln,.wr .big,.ch,.qn,h4>i,.gr,.dt span,.own,.stp,[data-noedit]';
 const ED_IN=new Set(['B','STRONG','EM','I','BR','SMALL','U']);
 function edHash(s){let a=0x811c9dc5,b=0x01000193^s.length;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=Math.imul(b^c,2246822519)>>>0;}return a.toString(36)+b.toString(36);}
 function edSan(h){if(window.DOMPurify)return DOMPurify.sanitize(h,{ALLOWED_TAGS:[...ED_IN].map(t=>t.toLowerCase()).concat('span'),ALLOWED_ATTR:['class']});const t=new DOMParser().parseFromString(h.replace(/<br\s*\/?>/gi,'\n'),'text/html').body.textContent||'';const d=document.createElement('div');t.split('\n').forEach((l,i)=>{if(i)d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(l));});return d.innerHTML;}
